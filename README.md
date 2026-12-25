@@ -69,7 +69,7 @@ If you hit something else, [make an issue](../../issues/new/choose).
 ## Credits
 
 - woahhcrackers and [slqnt](https://github.com/slqntdevss) for the web port
-- azlekayn and gigachadfr (Splattershot-online) for the PC recompilation it's built on
+- azlekayn for the PC recompilation it's built on
 - [epoxy-tls](https://github.com/MercuryWorkshop/epoxy-tls) by Mercury Workshop, for getting online play through the browser
 
 Splatoon belongs to Nintendo. This is a fan project and has nothing to do with them.
