@@ -1,5 +1,5 @@
 <h1 align="center">
-  <a href="https://splattershot.gurtt.net"><img src="docs/img/icon.svg" alt="" width="110"></a>
+  <a href="https://splattershot.gurtt.net"><img src="docs/img/splattershot.png" alt="Splattershot" width="180"></a>
   <br>
   Splattershot
 </h1>
