@@ -18,7 +18,7 @@
 
 **Play it NOW!** https://splattershot.gurtt.net
 
-This isn't an emulator and it isn't a video stream. The game's own code is recompiled to WebAssembly and the graphics go through WebGPU, so it all runs on your computer.
+The game's own code is recompiled to WebAssembly and drawn with WebGPU, no emulator. It all runs on your computer.
 
 > [!IMPORTANT]
 > You need your own copy of Splatoon 2. The game and keys are not in this repo, and please don't ask for them in the issues.
