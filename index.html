@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Splattershot</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='28 30 464 464'><path fill='%232a1fb0' d='M118 292l-22 10 4 9 22-6z'/><path fill='%230f7a3a' d='M108 346l-16 14 2 28 18 5 50 18 20-3 5-10-60-30z'/><path fill='%234a2ae0' d='M114 262h180l34 28-110 8-18 28-26 8 14 62-6 10-28-8-50-24 14-60z'/><path fill='%23fff' fill-opacity='.85' d='M159 370l7-2 9 26-8 2z'/><path fill='%235d5d5d' d='M196 288l-3 22-15 6-2-20z'/><path fill='%23e81fb4' d='M184 288l8 4-3 14-9 4z'/><path fill='%23e4e4e4' d='M112 160c-30 20-36 46-18 72 10 16 20 28 34 32h170l66-60c4-40-22-74-62-76H214z'/><path fill='%23c9c9c9' d='M88 205c0 30 22 56 40 59h40l-46-64zM222 210l50 58 26-4 34-52c-40 22-80 20-110-2z'/><path fill='%23f22fc4' d='M122 132c30-8 70-10 98-6l10 8c-24 14-26 44-10 72 14 26 30 46 50 64l-10 8h-72c-34-20-60-54-72-94-6-22-4-40 6-52z'/><path fill='%23c9149a' d='M116 184c30 8 64 8 97 2l7 20c-32 8-66 8-97 0z' opacity='.35'/><path fill='%23e81fb4' d='M76 116l22 3 24 14c-8 22-22 46-36 58l-4 28-40-24-6-22 14-36z'/><path fill='none' stroke='%23a50f7d' stroke-width='5' stroke-linecap='round' d='M80 124l-24 60M95 126l-26 68M110 134l-28 66M62 134l-18 40'/><path fill='%230f7a3a' d='M340 280h32c2 30-10 56-34 64l-52 2z'/><path fill='%231f9a4c' d='M216 290l110 2c-4 20 4 40 16 48l-26 14-22-6-18 2-24-16-16-4c-12-10-18-24-20-40z'/><path fill='none' stroke='%230a5c2a' stroke-width='7' stroke-linecap='round' d='M240 306c4 16 12 28 24 34M284 306c4 18 12 32 24 40'/><path fill='%23f22fc4' d='M288 266c14-44 46-74 92-80l5 10-4 52-24 30-8 0-14 32-10-18-37-10z'/><path fill='%230f7a3a' d='M380 218l66-52 12 150-10 2-66-62z'/><ellipse cx='455' cy='242' rx='29' ry='77' fill='%232bb05c'/><ellipse cx='451' cy='242' rx='13' ry='30' fill='%230f7a3a'/><ellipse cx='448' cy='242' rx='7' ry='15' fill='%23f22fc4'/><path fill='none' stroke='%23fff' stroke-width='9' stroke-linecap='round' d='M306 146c18 6 30 20 35 38'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="ui">
+  <header class="brand">
+    <h1>Splattershot</h1>
+    <p class="tape">Splatoon 2, recompiled for the web</p>
+  </header>
+
+  <nav class="menu" aria-label="Main menu">
+    <button class="item" id="menu-play" disabled>Play</button>
+    <button class="item" data-panel="setup">Install game files</button>
+    <button class="item" data-panel="save">Import save</button>
+    <button class="item" id="menu-settings">Settings</button>
+    <button class="item danger" id="menu-wipe">Wipe data</button>
+  </nav>
+
+  <div class="side">
+    <section id="setup" class="panel" hidden>
+      <h2>Install game files</h2>
+      <p class="hint">Needs Splatoon 2, its update and your own prod.keys. Sorry guys, no piracy!</p>
+      <ul class="slots">
+        <li><button data-pick="base">Game<small>.nsp or .xci</small></button></li>
+        <li><button data-pick="update">Update<small>.nsp or .xci</small></button></li>
+        <li><button data-pick="dlc">DLC<small>.nsp or .xci, optional</small></button></li>
+        <li><button data-pick="keys">Keys<small>prod.keys / title.keys</small></button></li>
+      </ul>
+      <button id="install" class="main" disabled>Install</button>
+      <button data-pick="folder" class="plain">I already have an unpacked data folder</button>
+      <input type="file" id="base" accept=".nsp,.xci" hidden>
+      <input type="file" id="update" accept=".nsp,.xci" hidden>
+      <input type="file" id="dlc" accept=".nsp,.xci" multiple hidden>
+      <input type="file" id="keys" accept=".keys" multiple hidden>
+      <input type="file" id="folder" webkitdirectory hidden>
+    </section>
+
+    <section id="save" class="panel" hidden>
+      <h2>Import save</h2>
+      <p class="hint">Brings your Splatoon 2 progress into this browser: from Eden, Citron, yuzu, Ryujinx, a Switch save backup (JKSV, Checkpoint) or Splattershot on PC.</p>
+      <p class="hint">In an emulator, right-click Splatoon 2 and open its save folder. With several profiles, pick that one folder: from a bigger folder the newest save is taken.</p>
+      <button data-pick="savefile" class="main">Choose save.dat</button>
+      <button data-pick="savefolder" class="plain">Choose a folder instead</button>
+      <input type="file" id="savefile" accept=".dat" hidden>
+      <input type="file" id="savefolder" webkitdirectory hidden>
+    </section>
+
+    <section id="play" class="panel" hidden>
+      <h2>Play</h2>
+      <button class="opt" data-online="https://splattershot.gurtt.net">
+        <span class="opt-head"><span class="opt-name">Splattershot Servers</span><span class="opt-tag">Recommended</span></span>
+        <span class="opt-desc">Online play with your splattershot.gurtt.net account.</span>
+      </button>
+      <button class="opt" data-online="">
+        <span class="opt-head"><span class="opt-name">Offline · Solo</span></span>
+        <span class="opt-desc">For people who just want to play the campaign or don't want to sign up for anything new.</span>
+      </button>
+    </section>
+
+    <section id="unlock" class="panel" hidden>
+      <h2>Unlock</h2>
+      <form id="unlockForm">
+        <input id="pass" type="password" placeholder="Passphrase" aria-label="Passphrase" autocomplete="current-password" required>
+        <button class="main" id="go">Unlock and play</button>
+      </form>
+    </section>
+  </div>
+
+  <footer>
+    <div class="state" aria-live="polite">
+      <p id="status">Checking…</p>
+      <progress id="prog" hidden></progress>
+      <p id="warm" class="hint" hidden></p>
+      <p id="err"></p>
+    </div>
+    <p class="credit">port by woahhcrackers &amp; slqnt</p>
+  </footer>
+</main>
+
+<div id="game" hidden>
+  <canvas id="canvas" width="1280" height="720" oncontextmenu="event.preventDefault()"></canvas>
+  <canvas id="view" width="1280" height="720" hidden></canvas>
+  <p id="tip">F1 for settings</p>
+  <p id="wait" role="status" hidden>Preparing graphics, <b></b> left</p>
+</div>
+
+<dialog id="settings" aria-labelledby="h-settings">
+  <h2 id="h-settings">Settings</h2>
+  <div id="options"></div>
+  <p class="hint" id="restart-note" hidden>Items marked ↻ apply the next time you start the game.</p>
+  <div class="row">
+    <button id="s-close" class="main">Done</button>
+    <button id="s-reset">Reset all</button>
+    <button id="s-full">Fullscreen</button>
+    <button id="s-quit" class="danger" hidden>Quit game</button>
+  </div>
+</dialog>
+
+<dialog id="login" aria-labelledby="h-login">
+  <form id="loginForm">
+    <h2 id="h-login">Sign in</h2>
+    <p class="hint">Your splattershot.gurtt.net account.</p>
+    <input name="username" placeholder="Username" aria-label="Username" autocomplete="username" maxlength="10" required>
+    <input name="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" maxlength="128" required>
+    <p class="err" id="login-err" aria-live="polite"></p>
+    <div class="row">
+      <button class="main" id="login-go">Sign in</button>
+      <button type="button" id="login-cancel">Cancel</button>
+    </div>
+    <p class="hint">No account? <a id="signup" target="_blank" rel="noopener">Make one</a>.</p>
+  </form>
+</dialog>
+
+<dialog id="confirm" aria-labelledby="h-confirm">
+  <form method="dialog">
+    <h2 id="h-confirm">Wipe data?</h2>
+    <p class="hint">This deletes the installed game files from this browser. You would need to install them again.</p>
+    <div class="row">
+      <button value="no" class="main" autofocus>Keep them</button>
+      <button value="yes" class="danger">Wipe</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="replace" aria-labelledby="h-replace">
+  <form method="dialog">
+    <h2 id="h-replace">Replace your save?</h2>
+    <p class="hint">This browser already has Splatoon 2 progress. It is downloaded as a file first, then replaced.</p>
+    <div class="row">
+      <button value="no" class="main" autofocus>Keep it</button>
+      <button value="yes" class="danger">Replace</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="coi-sw.js"></script>
+<script src="cobalt.js"></script>
+<script src="launcher.js" type="module"></script>
+</body>
+</html>

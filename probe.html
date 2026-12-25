@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><title>canvas probe</title>
+<body style="background:#222;color:#fff;font:16px sans-serif">
+<p>each box should turn a colour. tell me which ones stay black, and paste the text below.</p>
+<div>A page <canvas id="a" width="160" height="90"></canvas>
+B worker, timer <canvas id="b" width="160" height="90"></canvas>
+C worker, frame callback <canvas id="c" width="160" height="90"></canvas>
+D worker, bitmap <canvas id="d" width="160" height="90"></canvas></div>
+<pre id="out"></pre>
+<script>
+const out = (t) => (document.getElementById('out').textContent += t + '\n');
+async function paint(canvas, colour, wait, after) {
+  const device = await (await navigator.gpu.requestAdapter()).requestDevice();
+  const ctx = canvas.getContext('webgpu'), format = navigator.gpu.getPreferredCanvasFormat();
+  ctx.configure({ device, format, alphaMode: 'opaque' });
+  for (let i = 0; i < 600; i++) {
+    const e = device.createCommandEncoder();
+    e.beginRenderPass({ colorAttachments: [{ view: ctx.getCurrentTexture().createView(), loadOp: 'clear', storeOp: 'store', clearValue: colour }] }).end();
+    device.queue.submit([e.finish()]);
+    if (after) after();
+    await new Promise(wait);
+  }
+}
+const timer = (r) => setTimeout(r, 0);
+paint(document.getElementById('a'), [1, 0, 0, 1], timer).catch((e) => out('A ' + e));
+const src = `${paint}
+onmessage = ({ data: { id, canvas } }) => {
+  const timer = (r) => setTimeout(r, 0), c = canvas || new OffscreenCanvas(160, 90);
+  const run = id === 'b' ? paint(c, [0, 1, 0, 1], timer)
+    : id === 'c' ? paint(c, [0, 0, 1, 1], (r) => requestAnimationFrame(r))
+    : paint(c, [1, 1, 0, 1], (r) => setTimeout(r, 16), () => { const b = c.transferToImageBitmap(); postMessage({ b }, [b]); });
+  run.catch((e) => postMessage({ err: id + ' ' + e }));
+};`;
+const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+for (const id of ['b', 'c', 'd']) {
+  const w = new Worker(url), el = document.getElementById(id);
+  const view = id === 'd' ? el.getContext('bitmaprenderer') : null;
+  w.onmessage = ({ data }) => (data.err ? out(data.err) : view.transferFromImageBitmap(data.b));
+  const canvas = view ? null : el.transferControlToOffscreen();
+  w.postMessage({ id, canvas }, canvas ? [canvas] : []);
+}
+setTimeout(() => out(navigator.userAgent + ' · done'), 3000);
+</script>
