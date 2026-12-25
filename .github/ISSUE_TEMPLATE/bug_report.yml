@@ -1,0 +1,39 @@
+name: Bug report
+description: Something is broken or looks wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Check if someone already reported it first. Never attach game files, keys or saves.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: And what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where in the game
+      placeholder: Inkopolis Square, walking out of Headspace
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 159
+    validations:
+      required: true
+  - type: input
+    id: pc
+    attributes:
+      label: OS, graphics card and RAM
+      placeholder: Windows 11, RTX 3060, 16 GB
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or console errors (F12)
