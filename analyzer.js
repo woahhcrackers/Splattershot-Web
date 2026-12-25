@@ -61,21 +61,28 @@ export function analyzerLine(line) {
   if (!line.startsWith('[stats] ')) {
     asked = +(line.match(/^\[vi\] .* given (\d)/)?.[1] ?? asked);
     keep(tail, line, 400);
-    if (TELLS.test(line)) keep(events, line, 800);
+    if (TELLS.test(line)) keep(events, line, 6000);
     return false;
   }
-  if (box) { rows.push({ ...parse(line), asked, at: performance.now() / 1000 }); if (rows.length > 1200) rows.shift(); show(); }
+  if (box) { rows.push({ ...parse(line), asked, at: performance.now() / 1000 }); if (rows.length > 43200) rows.shift(); show(); }
   return true;
 }
 
 const pics = [];
+// the newest pictures all stay, older ones get sparser so a session of hours is still covered from its start
+export function thin(list, max = 450, fresh = 150) {
+  if (list.length <= max) return;
+  let drop = 1;
+  for (let i = 2; i < list.length - fresh; i++) if (list[i + 1].at - list[i - 1].at < list[drop + 1].at - list[drop - 1].at) drop = i;
+  list.splice(drop, 1);
+}
 let timer;
 function picture(w, h, quality) {
   const view = document.querySelector('#view'), small = Object.assign(document.createElement('canvas'), { width: w, height: h }), taken = performance.now() / 1000;
   small.getContext('2d', { alpha: false, willReadFrequently: true }).drawImage(view.hidden ? document.querySelector('#canvas') : view, 0, 0, w, h);
   return new Promise((ok) => small.toBlob((b) => {
     const r = new FileReader();
-    r.onload = () => { pics.push({ at: taken, src: r.result }); if (pics.length > 150) pics.shift(); ok(); };
+    r.onload = () => { pics.push({ at: taken, src: r.result }); thin(pics); ok(); };
     b ? r.readAsDataURL(b) : ok();
   }, 'image/jpeg', quality));
 }
